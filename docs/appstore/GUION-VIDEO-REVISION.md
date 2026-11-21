@@ -6,6 +6,7 @@ Apple lo pidió el 19-11-2026 (guía 2.1): una grabación de pantalla **en un iP
 
 1. iPhone con la última versión de iOS (Ajustes → General → Actualización de software).
 2. Instalar **TestFlight** desde el App Store y, desde la invitación, **OneLingo 0.5.9 (201505)**. La invitación llega al Apple ID del iPhone una vez agregado como tester en App Store Connect → OneLingo → TestFlight (el iPhone de Bryan entra como tester interno; otra persona tiene que ser usuario de App Store Connect o tester externo). Debe verse el ícono de OneLingo (burbuja con el globo); si sale el de Flutter, es una compilación vieja.
+   - Hecho el 21-11-2026: grupo interno **«Equipo OneLingo»** con Bryan (`infoonelingo@gmail.com`) invitado y las compilaciones 201502–201505 con distribución automática. La invitación llega a ese correo; el iPhone tiene que tener TestFlight abierto con un Apple ID cualquiera, y al abrir el enlace del correo se canjea. En TestFlight elegir **201505** (las tres anteriores tienen el ícono de Flutter).
 3. Si la app ya estaba instalada, **borrarla y volver a instalarla** para que empiece desde cero.
 4. Activar «No molestar» para que no salgan notificaciones en el video.
 5. Grabación: Centro de control → botón **Grabar pantalla** (si no está: Ajustes → Centro de control → añadir «Grabación de pantalla»). Mantener presionado el botón y activar el **micrófono**, así se oye la voz del tutor y la tuya.
