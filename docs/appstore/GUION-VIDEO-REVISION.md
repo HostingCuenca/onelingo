@@ -62,3 +62,14 @@ Duración ideal: 4 a 6 minutos, en una sola toma. Sin cortes ni edición.
 3. Pasar ese enlace. Se pega en App Store Connect → OneLingo → versión 0.5.9 → **Información para el equipo de revisión de apps → Notas**, junto con las respuestas a las preguntas de Apple, y se vuelve a enviar.
 
 Si el archivo pesa poco, también puede adjuntarse directamente en «Archivo adjunto» de esa misma sección; el enlace en las Notas va igual.
+
+## Enviarlo a Apple (lo puede hacer Bryan solo)
+
+Las respuestas a las preguntas 2 a 6 de Apple ya están escritas en las Notas (21-11-2026; copia en `notas-revision-2.1.txt`). Solo falta el enlace del video:
+
+1. Entrar a https://appstoreconnect.apple.com/apps/6836889939/distribution/ios/version/inflight
+2. Bajar hasta **Información para la revisión de apps → Notas**. La segunda línea dice `Video: >>> PEGAR AQUI EL ENLACE DE GOOGLE DRIVE <<<`: borrar desde `>>>` hasta `<<<` y pegar el enlace de Drive. Que quede `Video: https://drive.google.com/...`.
+3. **Guardar** (arriba a la derecha).
+4. Entrar a https://appstoreconnect.apple.com/apps/6836889939/distribution/reviewsubmissions/details/93c6283a-56a1-4887-a546-a1a8bd2bae2c y tocar **Volver a enviar a revisión de apps**.
+
+Antes de enviar, abrir el enlace de Drive en una ventana de incógnito: si pide iniciar sesión o «Solicitar acceso», falta poner «Cualquier persona con el enlace».
