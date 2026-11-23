@@ -1445,3 +1445,30 @@ Fecha: 2026-11-23 · Responsable: Claude (Claude Code), por pedido del usuario (
 **Uso:** `ssh -t onelingo 'sudo -u onelingo -H node /var/www/onelingo/herramientas/clave.cjs hostingcuenca@gmail.com'`.
 
 **Rollback:** `DELETE FROM suscripciones WHERE origen='cortesia' AND usuario_id=(SELECT id FROM usuarios WHERE email='hostingcuenca@gmail.com')`, `UPDATE usuarios SET plan_id=NULL WHERE email='hostingcuenca@gmail.com'` y `rm -r /var/www/onelingo/herramientas`.
+
+## Release: 20261123-edu-105-tutor-sin-3d
+
+Fecha: 2026-11-23 · Responsable: Claude (Claude Code), por pedido del usuario («en la web al elegir tutor y practicar… se queda en blanco»; «pongamos un aviso descarga nuestra app… pero no dejemos esa pantalla en blanco»). Commit `8f6001f`. Solo `web/avatar` (4 archivos estáticos), sin reinicio ni cambios de backend o de la app Flutter.
+
+**Diagnóstico:** el único fallo en el log fue de un iPhone con Safari (iOS 18.7, Safari 26.6) el 23-11 08:22. El visor cargó, pero no pidió el modelo ni `/api/chat`. Es lo mismo que pasa cuando el navegador no puede crear el contexto WebGL: `createAvatarTH` lanza un error antes de cargar y el visor se queda en blanco con una línea de error. En Chrome de escritorio y en WebKit (Playwright, perfil iPhone 13) funcionaba. No se pudo probar en un iPhone real.
+
+**Contenido:**
+- `retrato.js` (nuevo): si el 3D no arranca o no carga, la llamada sigue con el retrato del tutor, un anillo que acompaña la voz, la voz y los subtítulos. Conserva `alineado` para que la voz se pida en el mismo formato.
+- `practice.js` v77:
+  - Usa el retrato como respaldo y, solo en la web (sin el canal `OneLingo` de la app), muestra «Descarga nuestra app» con enlace a Google Play (`com.torisoftt.onelingo`).
+  - En modo integrado se ve «Conectando con tu sesión…» desde el inicio.
+  - Si la sesión no llega, repite `onelingo-avatar-ready` 6 veces (cada 1,5 s) y luego muestra «No se pudo abrir la llamada» con el mismo aviso.
+- `textos.js` v4: los textos nuevos en inglés.
+
+**Pruebas:**
+- Local:
+  - Panel sin WebGL: retrato + aviso visible + saludo.
+  - Página sin sesión: mensaje + aviso, en inglés.
+  - WebKit iPhone con WebGL: 3D normal (`frank.glb`, `/chat`, «Te está llamando…»).
+- Prod con la Ana demo:
+  - Panel sin WebGL: retrato + aviso + saludo «Hablando».
+  - Chrome de escritorio: Frank en 3D sin aviso.
+
+**Lock:** `/tmp/onelingo-deploy.lock` estaba vacío desde el 18-11. Se tomó y quedó liberado (vacío).
+
+**Rollback:** `ssh onelingo 'set -e; cd /var/www/onelingo; K=backups/20261123-edu-105-tutor-sin-3d/web/avatar; for f in index.html practice.js textos.js; do sudo install -o onelingo -g onelingo -m 664 $K/$f web/avatar/$f.tmp && sudo mv -f web/avatar/$f.tmp web/avatar/$f; done; sudo rm -f web/avatar/retrato.js'`.
