@@ -1472,3 +1472,19 @@ Fecha: 2026-11-23 · Responsable: Claude (Claude Code), por pedido del usuario (
 **Lock:** `/tmp/onelingo-deploy.lock` estaba vacío desde el 18-11. Se tomó y quedó liberado (vacío).
 
 **Rollback:** `ssh onelingo 'set -e; cd /var/www/onelingo; K=backups/20261123-edu-105-tutor-sin-3d/web/avatar; for f in index.html practice.js textos.js; do sudo install -o onelingo -g onelingo -m 664 $K/$f web/avatar/$f.tmp && sudo mv -f web/avatar/$f.tmp web/avatar/$f; done; sudo rm -f web/avatar/retrato.js'`.
+
+## Release: 20261123-edu-106-contacto
+
+Fecha: 2026-11-23 17:56 · Responsable: Claude (Claude Code), por pedido del usuario («el correo infoonelingo pon en la web… también contáctanos y que eso se pueda modificar desde el panel»; «Sí, despliega», con reinicio de la API autorizado). Commit `96171f1`.
+
+**Contenido:**
+- Backend: tabla `contacto` (`sql/020_contacto.sql`, una fila), `lib/contacto.ts`, `routes/contacto.ts` (`GET /contacto` pública, `GET/PUT /admin/contacto`), `app.ts`; `cuenta.ts` usa el correo vigente en sus errores.
+- Panel: sección «Contacto» (correo, teléfono, WhatsApp).
+- Web estática: `/contacto/` (es/en) y `contacto.js`, que también actualiza `/privacidad/`, `/terminos/` y `/eliminar-cuenta/` (aquí solo el correo). Sin teléfono no se muestra ninguno.
+- Web Flutter (`main.dart.js` sha256 `3052f130491cf25e…`): «Contáctanos» en bienvenida, login, registro y perfil. Android e iOS lo llevarán en su próxima versión.
+
+**Pruebas:** backend `contacto`, `cuenta-reportes` y `panel-admin` 23/23, y typecheck; Flutter: pruebas de las pantallas tocadas 20/20 y `analyze` sin errores (la suite completa no terminó en 10 minutos). En local, un teléfono guardado desde el panel salió en contacto, privacidad y términos. En prod: 13 URL en 200, `PUT /api/admin/contacto` sin sesión 401, `.env` igual, Ana demo entra. No se guardó nada desde el panel de prod.
+
+**Notas:** Apple había probado la app de 17:27 a 17:33 (139.178.129.61, reviewer); el reinicio fue a las 17:56, sin actividad desde las 17:33. Del build se excluyeron `avatar/` (sin cambios), `/icons/` (vacía) y `MaterialIcons-OneLingo-home17.otf` (resto de un build viejo).
+
+**Rollback:** `ssh onelingo 'set -e; cd /var/www/onelingo; R=20261123-edu-106-contacto; mv web staging/$R/web-post; mv staging/$R/web-retirada web; mv panel staging/$R/panel-post; mv staging/$R/panel-retirada panel; cp -p backups/$R/backend/src/app.ts backend/src/; cp -p backups/$R/backend/src/lib/cuenta.ts backend/src/lib/; rm -f backend/src/lib/contacto.ts backend/src/routes/contacto.ts; sudo -u onelingo -H pm2 restart onelingo-api'` (la tabla `contacto` puede quedarse).
