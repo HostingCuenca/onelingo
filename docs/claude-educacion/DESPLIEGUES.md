@@ -1437,3 +1437,11 @@ Fecha: 2026-11-23 · Responsable: Claude (Claude Code), por pedido del usuario (
 **Verificado:** `POST /api/usuarios/login` `{"email":"ana@onelingo.demo"}` → 200 con token. Con esa sesión en la web: «Tutor con IA» → «Videollamada con Frank» carga el modelo (`th/frank.glb`), `/api/chat?voz=1` 200 y el tutor saluda.
 
 **Rollback:** `DELETE FROM suscripciones WHERE origen='cortesia' AND usuario_id=(SELECT id FROM usuarios WHERE email='ana@onelingo.demo')` y `UPDATE usuarios SET plan_id=NULL WHERE email='ana@onelingo.demo'`.
+
+## Cambio: 20261123-edu-104-cuenta-prueba-hostingcuenca
+
+Fecha: 2026-11-23 · Responsable: Claude (Claude Code), por pedido del usuario («habilita… hostingcuenca@gmail.com… esta será de prueba»). `darCortesia(hostingcuenca@gmail.com, p3, todos los idiomas, sin vencimiento)`, igual que la Ana demo (edu-103). Herramienta nueva `/var/www/onelingo/herramientas/clave.cjs` (fuente `tools/prod/clave.cjs`, dueño onelingo, 750): pide la contraseña sin mostrarla y guarda el hash bcrypt (10), igual que `/auth/clave/restablecer`. La contraseña la pone el usuario; Claude no la escribe.
+
+**Uso:** `ssh -t onelingo 'sudo -u onelingo -H node /var/www/onelingo/herramientas/clave.cjs hostingcuenca@gmail.com'`.
+
+**Rollback:** `DELETE FROM suscripciones WHERE origen='cortesia' AND usuario_id=(SELECT id FROM usuarios WHERE email='hostingcuenca@gmail.com')`, `UPDATE usuarios SET plan_id=NULL WHERE email='hostingcuenca@gmail.com'` y `rm -r /var/www/onelingo/herramientas`.
