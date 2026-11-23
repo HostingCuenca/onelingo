@@ -7,7 +7,8 @@ import {envolvente, muestraEn, BANDAS_TIPICAS} from './voz.js?v=27';
 import {createAvatarTH} from './avatar-th.js?v=14';
 import {lineaDeVisemas, alineacionEstimada} from './visemas.js?v=1';
 import {abrirEscucha, esEco, escrituraAjena, vivoDisponible} from './vivo.js?v=7';
-import {t, nombreTema, traducirPagina} from './textos.js?v=3';
+import {t, nombreTema, traducirPagina} from './textos.js?v=4';
+import {createRetrato} from './retrato.js?v=1';
 
 const $ = id => document.getElementById(id), audio = $('audio');
 // Idioma de la interfaz (?ui=en|es, el de la app): antes de cargar nada.
@@ -180,6 +181,26 @@ window.addEventListener('message', event => {
 // En Android el visor va en un WebView: los avisos salen por su canal `OneLingo`.
 const avisarApp = msg => window.OneLingo?.postMessage ? window.OneLingo.postMessage(msg) : parent.postMessage(msg, location.origin);
 avisarApp('onelingo-avatar-ready');
+// Si la sesión de la app no llega (el aviso se perdió), se repite el aviso; si
+// aun así no llega, se dice en pantalla en vez de dejar la página en blanco.
+let reavisos = 0;
+if (embebido && !config) {
+  $('selection').hidden = true; $('session').hidden = false;
+  $('loading').hidden = false; $('loading').textContent = t('Conectando con tu sesión…');
+}
+const reaviso = setInterval(() => {
+  if (config) { clearInterval(reaviso); return; }
+  if (++reavisos <= 6) { avisarApp('onelingo-avatar-ready'); return; }
+  clearInterval(reaviso);
+  if (!embebido) return;
+  $('selection').hidden = true; $('session').hidden = false;
+  $('loading').hidden = false; $('loading').textContent = t('No se pudo abrir la llamada.');
+  status(t('Vuelve atrás e inténtalo de nuevo.'));
+  avisarDescarga();
+}, 1500);
+// En la web, si el tutor no se puede mostrar completo, se ofrece la app.
+// Dentro de la app (canal `OneLingo` del WebView) no tiene sentido.
+function avisarDescarga() { if (!window.OneLingo?.postMessage) $('avisoApp').hidden = false; }
 
 function renderGallery() {
   const recommendations = preferred[language()] || preferred.en;
@@ -231,13 +252,33 @@ async function select(tu) {
   $('loading').hidden = false; $('loading').textContent = t('Cargando a {nombre}…', {nombre: tu.name});
   error(''); phase(t('Preparando…'), 'loading'); controls();
   const version = ++selection;
+  // Sin WebGL (algunos iPhone con Safari) el 3D no arranca: la llamada sigue
+  // con el retrato del tutor en lugar de quedarse en blanco.
+  const conRetrato = () => {
+    avisarDescarga();
+    const alineado = !!avatar?.alineado || tu.tipo === 'th';
+    try { avatar?.dispose(); } catch { /* ya estaba roto */ }
+    avatar = createRetrato($('stage'), fuente, {alineado});
+    return avatar.load(tu.portrait);
+  };
   try {
-    avatar = tu.tipo === '2d' ? createLumo($('stage'), fuente) : tu.tipo === 'th' ? createAvatarTH($('stage'), fuente, tu.th) : createAvatar($('stage'), fuente);
-    // El saludo (texto y voz) se prepara mientras carga el personaje: al
-    // contestar, el tutor habla al instante.
-    const carga = avatar.load(tu.model, e => { if (version === selection && e.total) $('loading').textContent = t('Cargando a {nombre} · {pct} %', {nombre: tu.name, pct: Math.round(e.loaded / e.total * 100)}); });
+    let carga;
+    try {
+      avatar = tu.tipo === '2d' ? createLumo($('stage'), fuente) : tu.tipo === 'th' ? createAvatarTH($('stage'), fuente, tu.th) : createAvatar($('stage'), fuente);
+      // El saludo (texto y voz) se prepara mientras carga el personaje: al
+      // contestar, el tutor habla al instante.
+      carga = avatar.load(tu.model, e => { if (version === selection && e.total) $('loading').textContent = t('Cargando a {nombre} · {pct} %', {nombre: tu.name, pct: Math.round(e.loaded / e.total * 100)}); });
+    } catch (e) {
+      if (tu.tipo === '2d') throw e;
+      console.warn('Tutor 3D no disponible, se usa el retrato:', e);
+      carga = conRetrato();
+    }
     if (!sinSesion()) void requestTutor(null, true);
-    await carga;
+    try { await carga; } catch (e) {
+      if (version !== selection || tu.tipo === '2d' || avatar?.retrato) throw e;
+      console.warn('Tutor 3D no cargó, se usa el retrato:', e);
+      await conRetrato();
+    }
     if (version !== selection) return;
     $('loading').hidden = true; controls();
     if (!sinSesion()) void autoiniciar(version);

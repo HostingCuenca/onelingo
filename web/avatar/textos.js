@@ -68,6 +68,11 @@ const EN = {
   'Cargando a {nombre}…': 'Loading {nombre}…',
   'Cargando a {nombre} · {pct} %': 'Loading {nombre} · {pct}%',
   'No se pudo cargar el tutor. Regresa y vuelve a intentarlo.': "Couldn't load the tutor. Go back and try again.",
+  'No se pudo cargar el tutor. Revisa tu conexión.': "Couldn't load the tutor. Check your connection.",
+  'No se pudo abrir la llamada.': "Couldn't open the call.",
+  'Vuelve atrás e inténtalo de nuevo.': 'Go back and try again.',
+  'Descarga nuestra app': 'Download our app',
+  'Este navegador no puede mostrar a tu tutor en video. En la app de OneLingo se ve completo.': "This browser can't show your tutor on video. The OneLingo app shows the full experience.",
   'No se pudo cargar a Lumo. Revisa tu conexión.': "Couldn't load Lumo. Check your connection.",
   'El rig del tutor no está disponible.': "The tutor's model isn't available.",
   // Llamada
