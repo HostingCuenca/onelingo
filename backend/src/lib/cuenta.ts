@@ -14,12 +14,12 @@
  *   personales en `cuentas_eliminadas` (lo que la ley obliga a conservar).
  * - Los miembros de su plan familiar pierden el reflejo y su `plan_id` se recalcula.
  */
+import { leerContacto } from './contacto.js';
 import { pool, query, uno } from './db.js';
 import { proveedorActivo } from './pagos/proveedor.js';
 import { ErrorStripe } from './pagos/stripe.js';
 import { actualizarPlanDerivado, esDePago, filaDe } from './pagos/suscripciones.js';
 
-export const CORREO_SOPORTE = 'infoonelingo@gmail.com';
 export const esCorreoDemo = (email: string) => email.trim().toLowerCase().endsWith('@onelingo.demo');
 const EN_CURSO = ['activa', 'prueba_stripe', 'impago'];
 
@@ -53,11 +53,11 @@ export async function eliminarCuenta(usuarioId: string): Promise<ResultadoElimin
       } catch (e) {
         // Ya no existe en Stripe (cancelada o borrada): no hay nada que cobrar.
         if (e instanceof ErrorStripe && e.status === 404) accion = 'ya_cancelada';
-        else throw new ErrorCuenta(`No pudimos cancelar tu suscripción. Inténtalo de nuevo en unos minutos o escríbenos a ${CORREO_SOPORTE}.`, 502, 'cancelacion_fallida');
+        else throw new ErrorCuenta(`No pudimos cancelar tu suscripción. Inténtalo de nuevo en unos minutos o escríbenos a ${(await leerContacto()).correo}.`, 502, 'cancelacion_fallida');
       }
     } else if (f.modo === 'live' && !f.cancela_al_final) {
       // Suscripción real que no podemos tocar desde aquí: seguiría cobrando.
-      throw new ErrorCuenta(`No pudimos cancelar tu suscripción ahora. Escríbenos a ${CORREO_SOPORTE} y la eliminamos por ti.`, 503, 'cancelacion_no_disponible');
+      throw new ErrorCuenta(`No pudimos cancelar tu suscripción ahora. Escríbenos a ${(await leerContacto()).correo} y la eliminamos por ti.`, 503, 'cancelacion_no_disponible');
     } else accion = f.cancela_al_final ? 'cancelaba_al_final' : 'modo_prueba_sin_cancelar';
   }
 

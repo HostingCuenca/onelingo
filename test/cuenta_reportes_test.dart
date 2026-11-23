@@ -161,6 +161,8 @@ void main() {
       expect(find.text('Política de privacidad'), findsOneWidget);
       expect(urlPrivacidad, 'https://onelingo.org/privacidad/');
       expect(urlTerminos, 'https://onelingo.org/terminos/');
+      expect(find.text('Contáctanos'), findsOneWidget);
+      expect(urlContacto, 'https://onelingo.org/contacto/');
     },
   );
 }

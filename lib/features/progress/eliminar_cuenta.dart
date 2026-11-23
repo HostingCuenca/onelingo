@@ -91,7 +91,7 @@ class _DialogoEliminarState extends State<_DialogoEliminar> {
   String _mensaje(String? codigo) => switch (codigo) {
     'cuenta_demo' => tr('Las cuentas de demostración no se pueden eliminar.'),
     'cancelacion_fallida' || 'cancelacion_no_disponible' => tr(
-      'No pudimos cancelar tu suscripción, así que tu cuenta no se eliminó. Inténtalo más tarde o escríbenos a infoonelingo@gmail.com.',
+      'No pudimos cancelar tu suscripción, así que tu cuenta no se eliminó. Inténtalo más tarde o escríbenos desde onelingo.org/contacto.',
     ),
     _ => tr(
       'No se pudo eliminar la cuenta. Revisa tu conexión e inténtalo de nuevo.',

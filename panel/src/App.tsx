@@ -14,14 +14,15 @@ import ReportesIA from './paginas/ReportesIA'
 import TutorIA from './paginas/TutorIA'
 import Referidos from './paginas/Referidos'
 import CalidadLlamadas from './paginas/CalidadLlamadas'
+import Contacto from './paginas/Contacto'
 
 const LOGO = `${import.meta.env.BASE_URL}logo-panel.webp`
 
-type Ruta = { p: 'resumen' } | { p: 'usuarios' } | { p: 'usuario'; id: string; desde?: 'usuarios' | 'suscripciones' | 'reportes' | 'referidos' | 'calidad' } | { p: 'correos' } | { p: 'conversaciones' } | { p: 'audios' } | { p: 'conexiones' } | { p: 'planes' } | { p: 'suscripciones' } | { p: 'cotizaciones' } | { p: 'reportes' } | { p: 'tutor' } | { p: 'referidos' } | { p: 'calidad' }
+type Ruta = { p: 'resumen' } | { p: 'usuarios' } | { p: 'usuario'; id: string; desde?: 'usuarios' | 'suscripciones' | 'reportes' | 'referidos' | 'calidad' } | { p: 'correos' } | { p: 'conversaciones' } | { p: 'audios' } | { p: 'conexiones' } | { p: 'planes' } | { p: 'suscripciones' } | { p: 'cotizaciones' } | { p: 'reportes' } | { p: 'tutor' } | { p: 'referidos' } | { p: 'calidad' } | { p: 'contacto' }
 
 const TITULOS: Record<Ruta['p'], string> = {
   resumen: 'Resumen', usuarios: 'Alumnos', usuario: 'Alumno', planes: 'Planes', suscripciones: 'Suscripciones', cotizaciones: 'Cotizaciones', reportes: 'Reportes IA', tutor: 'Tutor IA', referidos: 'Referidos', calidad: 'Calidad de llamadas',
-  conversaciones: 'Conversaciones IA', audios: 'Voz y audios', conexiones: 'Conexiones', correos: 'Correos',
+  conversaciones: 'Conversaciones IA', audios: 'Voz y audios', conexiones: 'Conexiones', correos: 'Correos', contacto: 'Contacto',
 }
 
 function Login({ onOk, aviso }: { onOk: () => void; aviso?: string }) {
@@ -89,6 +90,7 @@ export default function App() {
         <a className={ruta.p === 'audios' ? 'activo' : ''} onClick={() => setRuta({ p: 'audios' })}>Voz y audios</a>
         <a className={ruta.p === 'conexiones' ? 'activo' : ''} onClick={() => setRuta({ p: 'conexiones' })}>Conexiones</a>
         <a className={ruta.p === 'correos' ? 'activo' : ''} onClick={() => setRuta({ p: 'correos' })}>Correos</a>
+        <a className={ruta.p === 'contacto' ? 'activo' : ''} onClick={() => setRuta({ p: 'contacto' })}>Contacto</a>
         <div className="pie"><span className="api">API: {import.meta.env.DEV ? 'localhost:8091' : 'misma raíz'}<br /></span><button className="sec" onClick={() => { guardarToken(null); setAviso(''); setMenu(false); setSesion(false) }}>Salir</button></div>
       </aside>
       <main>
@@ -106,6 +108,7 @@ export default function App() {
         {ruta.p === 'reportes' && <ReportesIA abrirAlumno={(id) => setRuta({ p: 'usuario', id, desde: 'reportes' })} />}
         {ruta.p === 'audios' && <Audios />}
         {ruta.p === 'conexiones' && <Conexiones />}
+        {ruta.p === 'contacto' && <Contacto />}
       </main>
     </div>
   )
