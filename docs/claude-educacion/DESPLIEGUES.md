@@ -1427,3 +1427,13 @@ Fecha: 2026-11-18 · Responsable: Claude (Claude Code), por pedido del usuario (
 **Pruebas:** backend 184/184 (tarifas con caché y luna). En prod (llamadas reales, registradas en `uso_ia` como las 6 primeras filas): tutor primera frase 2 082 ms con dos correcciones correctas; resumen 2,7 s; escritura 2,3 s; indicación ja→es 1,6 s; panel $1,77 del mes.
 
 **Rollback:** `ssh onelingo 'set -e; cd /var/www/onelingo; K=backups/20261118-edu-102-ia-economica; for f in $(cd $K && find backend -type f); do cp -p $K/$f $f; done; sed -i -e "s/^OPENAI_MODELO=gpt-6-luna$/OPENAI_MODELO=gpt-4.1-mini/" -e "s/^OPENAI_MODELO_EVALUACION=gpt-6-luna$/OPENAI_MODELO_EVALUACION=gpt-4.1/" backend/.env; sudo -u onelingo -H pm2 restart onelingo-api'` (la tabla `uso_ia` puede quedarse).
+
+## Cambio: 20261123-edu-103-ana-demo-cortesia
+
+Fecha: 2026-11-23 · Responsable: Claude (Claude Code), por pedido del usuario («siempre debemos habilitar una para nosotros, ejemplo la Ana, porque solo nosotros tenemos credenciales»). Desde edu-101 (demo apagado, 17-11) `POST /api/usuarios/login` con `ana@onelingo.demo` respondía 403 `demo_cerrado`: esa fila es otra cuenta (creada el 17-11, sin plan). La Ana de los revisores pasó a ser `ana@onelingo.org` (con contraseña). Sin la demo, `tools/pruebas/llamada_simulada.py` y las pruebas en prod quedaban sin cuenta.
+
+**Cambio:** `darCortesia(ana@onelingo.demo, p3, todos los idiomas, sin vencimiento)` con un script tsx temporal (borrado) en el servidor, como usuario onelingo. Sin reinicio ni cambios de código.
+
+**Verificado:** `POST /api/usuarios/login` `{"email":"ana@onelingo.demo"}` → 200 con token. Con esa sesión en la web: «Tutor con IA» → «Videollamada con Frank» carga el modelo (`th/frank.glb`), `/api/chat?voz=1` 200 y el tutor saluda.
+
+**Rollback:** `DELETE FROM suscripciones WHERE origen='cortesia' AND usuario_id=(SELECT id FROM usuarios WHERE email='ana@onelingo.demo')` y `UPDATE usuarios SET plan_id=NULL WHERE email='ana@onelingo.demo'`.
