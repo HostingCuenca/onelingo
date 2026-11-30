@@ -1,0 +1,40 @@
+# Prepara la versión en App Store Connect y la envía a revisión de Apple
+# (tools/appstore/enviar_revision.py). Usa los mismos secretos que
+# ios-testflight.yml. Con «enviar» en falso solo muestra el estado.
+#   gh workflow run ios-enviar-revision.yml --ref <rama> -f version=0.5.10 -f enviar=false
+name: iOS enviar a revisión
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versión (la de pubspec.yaml, sin el +)
+        required: true
+      enviar:
+        description: Enviar a revisión (si no, solo revisa)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-enviar-revision
+  cancel-in-progress: false
+
+jobs:
+  revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt cryptography
+      - name: App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 tools/appstore/enviar_revision.py --version "${{ inputs.version }}" \
+            ${{ inputs.enviar && '--enviar' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+          test "${PIPESTATUS[0]}" -eq 0
