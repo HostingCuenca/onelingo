@@ -462,10 +462,8 @@ class ProgressScreen extends ConsumerWidget {
           const SizedBox(height: 4),
           Center(
             child: Text(
-              tr('OneLingo · versión {v} ({n})', {
-                'v': versionApp,
-                'n': compilacionApp,
-              }),
+              // Sin el número de compilación: «(2015)» se leía como un año.
+              'OneLingo · ${tr('Versión {version}', {'version': versionApp})}',
               style: const TextStyle(color: OL.gris, fontSize: 12),
             ),
           ),
