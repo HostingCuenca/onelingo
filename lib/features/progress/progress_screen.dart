@@ -22,6 +22,7 @@ import 'eliminar_cuenta.dart';
 import '../../core/api/sync.dart';
 import '../../core/state/providers.dart';
 import '../../core/version.dart';
+import '../../shared/widgets/datos_contacto.dart';
 import '../../shared/widgets/enlaces_legales.dart';
 import '../../shared/widgets/selector_idioma_app.dart';
 import '../../shared/widgets/widgets.dart';
@@ -454,6 +455,8 @@ class ProgressScreen extends ConsumerWidget {
                 style: const TextStyle(color: OL.gris),
               ),
             ),
+          const SizedBox(height: 8),
+          const ContactoPerfil(),
           const SizedBox(height: 4),
           const EnlacesLegales(),
           const SizedBox(height: 4),

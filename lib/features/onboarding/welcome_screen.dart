@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../core/i18n/i18n.dart';
-import '../../shared/widgets/descarga_android.dart';
-import '../../shared/widgets/enlaces_legales.dart';
+import '../../shared/widgets/descarga_apps.dart';
+import '../../shared/widgets/datos_contacto.dart';
 import '../../shared/widgets/selector_idioma_app.dart';
 import '../../shared/widgets/widgets.dart';
 
@@ -164,16 +164,11 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                       child: Text(tr('YA TENGO CUENTA')),
                     ),
-                    // Solo en la web: enlace al APK de Android.
-                    const SizedBox(height: 12),
-                    const DescargaAndroid(sobreColor: true),
-                    TextButton(
-                      onPressed: () => abrirPaginaLegal(urlContacto),
-                      style: TextButton.styleFrom(
-                        foregroundColor: OL.blanco,
-                      ),
-                      child: Text(tr('Contáctanos')),
-                    ),
+                    // Solo en la web: Google Play y App Store.
+                    const SizedBox(height: 18),
+                    const DescargaApps(sobreColor: true),
+                    const SizedBox(height: 14),
+                    const ContactoLinea(sobreColor: true),
                   ],
                 ),
               ),

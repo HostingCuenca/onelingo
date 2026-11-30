@@ -10,7 +10,8 @@ import '../../core/content/demo_users.dart';
 import '../../core/i18n/i18n.dart';
 import '../../core/pagos/providers.dart';
 import '../../core/state/providers.dart';
-import '../../shared/widgets/descarga_android.dart';
+import '../../shared/widgets/datos_contacto.dart';
+import '../../shared/widgets/descarga_apps.dart';
 import '../../shared/widgets/enlaces_legales.dart';
 import '../../shared/widgets/widgets.dart';
 import 'codigo_correo.dart';
@@ -188,9 +189,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
             const SizedBox(height: 8),
             const EnlacesLegales(registro: true),
-            // Solo en la web: enlace al APK de Android.
-            const SizedBox(height: 10),
-            const DescargaAndroid(),
+            // Solo en la web: Google Play y App Store.
+            const SizedBox(height: 14),
+            const DescargaApps(),
+            const SizedBox(height: 12),
+            const ContactoLinea(),
             if (ref.watch(catalogoPlanesProvider).demoActivo) ...[
             const SizedBox(height: 18),
             Container(

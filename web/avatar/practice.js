@@ -200,7 +200,16 @@ const reaviso = setInterval(() => {
 }, 1500);
 // En la web, si el tutor no se puede mostrar completo, se ofrece la app.
 // Dentro de la app (canal `OneLingo` del WebView) no tiene sentido.
-function avisarDescarga() { if (!window.OneLingo?.postMessage) $('avisoApp').hidden = false; }
+function avisarDescarga() {
+  if (window.OneLingo?.postMessage) return;
+  const aviso = $('avisoApp');
+  // En iPhone/iPad, al App Store; en lo demás, a Google Play.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    aviso.href = 'https://apps.apple.com/app/id6836889939';
+    aviso.querySelector('.aviso-app-boton').textContent = 'App Store';
+  }
+  aviso.hidden = false;
+}
 
 function renderGallery() {
   const recommendations = preferred[language()] || preferred.en;
