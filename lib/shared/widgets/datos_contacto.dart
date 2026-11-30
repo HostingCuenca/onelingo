@@ -108,14 +108,14 @@ class ContactoLinea extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               _EnlaceContacto(
-                Icons.mail_outline_rounded,
+                Icons.mail_outline,
                 c.correo,
                 () => _escribir(c),
                 sobreColor,
               ),
               if (c.telefono.isNotEmpty)
                 _EnlaceContacto(
-                  c.whatsapp ? Icons.chat_outlined : Icons.phone_outlined,
+                  c.whatsapp ? Icons.chat_bubble_outline : Icons.phone_outlined,
                   c.telefonoLegible,
                   () => c.whatsapp ? _whatsapp(c) : _llamar(c),
                   sobreColor,
@@ -171,7 +171,7 @@ class ContactoPerfil extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             _FilaContacto(
-              Icons.mail_outline_rounded,
+              Icons.mail_outline,
               tr('Correo'),
               c.correo,
               () => _escribir(c),
@@ -185,7 +185,7 @@ class ContactoPerfil extends StatelessWidget {
               ),
             if (c.whatsapp)
               _FilaContacto(
-                Icons.chat_outlined,
+                Icons.chat_bubble_outline,
                 'WhatsApp',
                 c.telefonoLegible,
                 () => _whatsapp(c),

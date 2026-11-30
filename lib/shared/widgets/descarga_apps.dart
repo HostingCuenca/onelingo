@@ -4,6 +4,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/theme.dart';
 import '../../core/i18n/i18n.dart';
+import 'icono_apple_stub.dart'
+    if (dart.library.js_interop) 'icono_apple_web.dart';
 
 /// Fichas públicas de la app en las tiendas.
 const urlGooglePlay =
@@ -46,7 +48,7 @@ class DescargaApps extends StatelessWidget {
               sobreColor: sobreColor,
             ),
             _BotonTienda(
-              icono: Icons.apple,
+              icono: iconoAppStore,
               tienda: 'App Store',
               url: urlAppStore,
               sobreColor: sobreColor,
