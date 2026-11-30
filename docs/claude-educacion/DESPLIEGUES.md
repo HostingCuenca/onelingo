@@ -1504,3 +1504,17 @@ Fecha: 2026-11-30 · Responsable: Claude (Claude Code), por pedido del usuario (
 **Pruebas:** `test/contacto_test.dart` (nuevo), i18n y arquitectura en verde; `analyze` sin errores. En prod: 9 URL en 200; login y bienvenida muestran Google Play, App Store, infoonelingo@gmail.com y +1 (864) 404-0391.
 
 **Rollback:** `ssh onelingo 'set -e; cd /var/www/onelingo; R=20261130-edu-107-tiendas-contacto; mv web staging/$R/web-post; mv staging/$R/web-retirada web'`.
+
+## Release: 20261130-edu-108-perfil-version
+
+Fecha: 2026-11-30 · Responsable: Claude (Claude Code), por pedido del usuario («hay algo que dice 2015… mejor no pongas fecha»; «Yes, publish both»). Commit `289c301`.
+
+**Contenido:**
+- Perfil: el pie dice «OneLingo · versión 0.5.9» sin el número de compilación («(2015)» parecía un año). Reusa la clave `Versión {version}` ya traducida.
+- Contacto (correo, teléfono, WhatsApp) en Perfil, bienvenida y login, y tiendas solo en la web (edu-107). Para que cupiera en un parche, el código móvil usa solo íconos de la 0.5.9 (`acd5d31`; el logo de Apple va en un import condicional que solo compila la web).
+
+**Android: parche 3 de Shorebird** sobre 0.5.9+2015 (canal stable), en el worktree `edu98` en `289c301`: `shorebird patch android --release-version=0.5.9+2015 --no-confirm --allow-asset-diffs -- --dart-define=API_URL=https://onelingo.org/api`. Dry-run previo sin problemas. Única diferencia de assets: `en.json`, que no viaja → con la interfaz en inglés, «Contáctanos», «¿Necesitas ayuda? Escríbenos», «Correo» y «Descarga la app» salen en español hasta la próxima versión de tienda. Rollback: `shorebird patches rollback --release-version=0.5.9+2015` (vuelve al parche 2).
+
+**Web:** build en `~/.cache/onelingo-build/edu107` en `289c301`; 3 archivos (`main.dart.js`, `flutter_bootstrap.js`, `MaterialIcons-Regular.otf`); cambio con `mv` bajo el candado (quedó vacío). `main.dart.js` sha256 `ca5513cfc1ccfbef…`. 5 URL en 200. Rollback: `ssh onelingo 'set -e; cd /var/www/onelingo; R=20261130-edu-108-perfil-version; mv web staging/$R/web-post; mv staging/$R/web-retirada web'`.
+
+**iOS:** sin Shorebird; lo lleva la próxima versión del App Store.
