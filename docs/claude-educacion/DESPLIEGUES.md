@@ -1488,3 +1488,19 @@ Fecha: 2026-11-23 17:56 · Responsable: Claude (Claude Code), por pedido del usu
 **Notas:** Apple había probado la app de 17:27 a 17:33 (139.178.129.61, reviewer); el reinicio fue a las 17:56, sin actividad desde las 17:33. Del build se excluyeron `avatar/` (sin cambios), `/icons/` (vacía) y `MaterialIcons-OneLingo-home17.otf` (resto de un build viejo).
 
 **Rollback:** `ssh onelingo 'set -e; cd /var/www/onelingo; R=20261123-edu-106-contacto; mv web staging/$R/web-post; mv staging/$R/web-retirada web; mv panel staging/$R/panel-post; mv staging/$R/panel-retirada panel; cp -p backups/$R/backend/src/app.ts backend/src/; cp -p backups/$R/backend/src/lib/cuenta.ts backend/src/lib/; rm -f backend/src/lib/contacto.ts backend/src/routes/contacto.ts; sudo -u onelingo -H pm2 restart onelingo-api'` (la tabla `contacto` puede quedarse).
+
+## Release: 20261130-edu-107-tiendas-contacto
+
+Fecha: 2026-11-30 · Responsable: Claude (Claude Code), por pedido del usuario («descargar para android y apple en el inicio y también datos de contacto… en la app en perfil»; «el cambio en el sitio web… el login ahí pongamos eso», «mandemos la actualización»). Commit `f52ee71`. Solo web (Flutter + `web/avatar`), sin backend ni reinicios.
+
+**Contenido:**
+- Bienvenida y login (solo web): botones **Google Play** y **App Store** (`id6836889939`, aprobada 25-11) en lugar del enlace al APK; el APK sigue en `/descargar/`.
+- Bienvenida, login y perfil: correo y teléfono (WhatsApp si está marcado) leídos de `GET /api/contacto` (Panel → Contacto). Sin API, queda el correo por defecto.
+- `practice.js` v78: en iPhone/iPad el aviso «Descarga nuestra app» del tutor web va al App Store.
+- Android e iOS lo llevan en su próxima versión (iconos y textos nuevos: no cabe en un parche de Shorebird).
+
+**Web:** `flutter build web --release --dart-define=API_URL=https://onelingo.org/api` en el worktree `~/.cache/onelingo-build/edu107`. Staging con enlaces duros y `rsync -rlc` excluyendo `descargas/`, `apk/` y `avatar/models/` (7 archivos); cambio con `mv` bajo el candado (quedó vacío). `main.dart.js` sha256 `79a83896f717b6fa…`.
+
+**Pruebas:** `test/contacto_test.dart` (nuevo), i18n y arquitectura en verde; `analyze` sin errores. En prod: 9 URL en 200; login y bienvenida muestran Google Play, App Store, infoonelingo@gmail.com y +1 (864) 404-0391.
+
+**Rollback:** `ssh onelingo 'set -e; cd /var/www/onelingo; R=20261130-edu-107-tiendas-contacto; mv web staging/$R/web-post; mv staging/$R/web-retirada web'`.
