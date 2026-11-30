@@ -16,16 +16,46 @@ on:
         description: URL del backend
         default: https://onelingo.org/api
         required: true
+      accion:
+        description: compilar (subir a TestFlight), revisar (estado en App Store Connect) o enviar (a revisión de Apple)
+        type: choice
+        options: [compilar, revisar, enviar]
+        default: compilar
+      version:
+        description: Versión para revisar/enviar (la de pubspec.yaml, sin el +)
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-testflight
+  group: ios-testflight-${{ inputs.accion }}
   cancel-in-progress: false
 
 jobs:
+  # Prepara la versión en App Store Connect y la envía a revisión
+  # (tools/appstore/enviar_revision.py). Con «revisar» solo muestra el estado.
+  revision:
+    if: inputs.accion != 'compilar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt cryptography
+      - name: App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          VERSION_APP: ${{ inputs.version }}
+          ACCION: ${{ inputs.accion }}
+        run: |
+          extra=""; [ "$ACCION" = enviar ] && extra="--enviar"
+          python3 tools/appstore/enviar_revision.py --version "$VERSION_APP" $extra | tee -a "$GITHUB_STEP_SUMMARY"
+          test "${PIPESTATUS[0]}" -eq 0
+
   testflight:
+    if: inputs.accion == 'compilar' || inputs.accion == ''
     runs-on: macos-latest
     timeout-minutes: 60
     env:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepara una versión de OneLingo en App Store Connect y la envía a revisión.
 
-Lo corre `.github/workflows/ios-enviar-revision.yml` con los secretos del repo
+Lo corre `.github/workflows/ios-testflight.yml` (accion revisar/enviar) con los secretos del repo
 (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8). Nunca imprime claves ni contraseñas.
 
   python3 enviar_revision.py --version 0.5.10            # solo revisa el estado
