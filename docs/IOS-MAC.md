@@ -47,6 +47,9 @@ Cada compilación:
 
 ```bash
 gh workflow run ios-testflight.yml --repo HostingCuenca/onelingo --ref claude/educacion-multilenguaje
+# estado en App Store Connect / enviar a revisión (tools/appstore/enviar_revision.py):
+gh workflow run ios-testflight.yml --repo HostingCuenca/onelingo --ref claude/educacion-multilenguaje -f accion=revisar -f version=X.Y.Z
+gh workflow run ios-testflight.yml --repo HostingCuenca/onelingo --ref claude/educacion-multilenguaje -f accion=enviar -f version=X.Y.Z
 ```
 
 Número de compilación = build de `pubspec.yaml` × 100 + número de corrida (p. ej. 2015 → 201501), así nunca se repite entre subidas. La versión sale de `pubspec.yaml`. `Info.plist` declara `ITSAppUsesNonExemptEncryption = false` (solo HTTPS), así TestFlight no pregunta por cifrado en cada subida.

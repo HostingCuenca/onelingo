@@ -1518,3 +1518,13 @@ Fecha: 2026-11-30 · Responsable: Claude (Claude Code), por pedido del usuario (
 **Web:** build en `~/.cache/onelingo-build/edu107` en `289c301`; 3 archivos (`main.dart.js`, `flutter_bootstrap.js`, `MaterialIcons-Regular.otf`); cambio con `mv` bajo el candado (quedó vacío). `main.dart.js` sha256 `ca5513cfc1ccfbef…`. 5 URL en 200. Rollback: `ssh onelingo 'set -e; cd /var/www/onelingo; R=20261130-edu-108-perfil-version; mv web staging/$R/web-post; mv staging/$R/web-retirada web'`.
 
 **iOS:** sin Shorebird; lo lleva la próxima versión del App Store.
+
+## Release iOS: 0.5.10 (201606) a revisión de Apple
+
+Fecha: 2026-11-30/12-01 · Responsable: Claude (Claude Code), por pedido del usuario («Yes, send to Apple»). Commit `f7a7399` (versión 0.5.10+2016) y flujo de envío en `ios-testflight.yml`.
+
+- Compilación: `gh workflow run ios-testflight.yml --ref claude/educacion-multilenguaje` (run 46536032478) → 0.5.10 (201606) en App Store Connect, procesada VALID.
+- Envío: `gh workflow run ios-testflight.yml --ref claude/educacion-multilenguaje -f accion=enviar -f version=0.5.10` (run 46658972168, `tools/appstore/enviar_revision.py` con la API y los secretos del repo). Creó la versión 0.5.10 (publicación automática al aprobarse), Novedades es-MX/en-US, asoció 201606; los datos de revisión ya venían de la 0.5.9. Estado: **WAITING_FOR_REVIEW**.
+- Contenido para iPhone: contacto en Perfil, pie sin «(2015)», más lo acumulado desde la 0.5.9 (contacto editable edu-106).
+- Android sigue en 0.5.9+2015 con el parche 3; la próxima release de Play será 0.5.10+2016 (pubspec ya está en ese número: para otro parche de la 0.5.9 hay que construir desde un commit con 0.5.9+2015).
+- Consultar estado: `-f accion=revisar -f version=0.5.10`.
